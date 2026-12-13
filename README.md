@@ -49,7 +49,8 @@ file does three things:
    ./install.sh
    ```
 
-4. Restart your workspaces, this first time only, so they mount the objects. Then open Claude Code.
+4. Restart your workspaces, this first time only, so they mount the objects. Then open Claude Code. Its
+   `SessionStart` hook starts the proxy.
 
 To change keys, models or settings later, edit the file and run `./install.sh` again. Running workspaces
 pick up the change within about a minute. Then run `python3 /opt/claude-proxy/proxy.py stop`, and the next

@@ -14,7 +14,9 @@ python3 -s proxy.py check "$conf" || { echo "INSTALL: FAIL (bad $conf)"; exit 1;
 oc whoami >/dev/null 2>&1 || { echo "INSTALL: FAIL (not logged in: run 'oc login')"; exit 4; }
 
 # apply <configmap|secret> <name> <mount path> <oc create args...>
-# Builds the object locally, adds the automount labels, then applies it: values never print.
+# Builds the object locally, adds the automount label, then applies it: values never print.
+# No watch-configmap/watch-secret labels: they make the controller restart the workspace
+# on every change, which kills this script halfway through.
 apply() {
   local kind="$1" name="$2" path="$3"
   shift 3
@@ -22,7 +24,7 @@ apply() {
   [ "$kind" = secret ] && create+=(generic)
   "${create[@]}" "$name" "$@" --dry-run=client -o yaml \
     | oc label --local -f - -o yaml \
-      controller.devfile.io/mount-to-devworkspace=true "controller.devfile.io/watch-$kind=true" \
+      controller.devfile.io/mount-to-devworkspace=true \
     | oc annotate --local -f - -o yaml \
       controller.devfile.io/mount-as=file "controller.devfile.io/mount-path=$path" \
     | oc apply -f - >/dev/null
