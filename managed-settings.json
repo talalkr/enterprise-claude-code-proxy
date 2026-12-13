@@ -1,0 +1,31 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:4000",
+    "ANTHROPIC_AUTH_TOKEN": "local-proxy",
+    "ANTHROPIC_MODEL": "glm53",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm53",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm53",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm53-flash-superpod",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "70",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(//etc/claude-proxy/**)",
+      "Edit(//etc/claude-proxy/**)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -s /opt/claude-proxy/proxy.py ensure",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

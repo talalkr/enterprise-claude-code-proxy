@@ -1,0 +1,42 @@
+{
+  "default": "glm53",
+  "models": {
+    "glm53": {
+      "url": "https://maas.aramco.com.sa/v1/chat/completions",
+      "api_key": "",
+      "max_tokens": 30000,
+      "vision": false
+    },
+    "minimaxm3": {
+      "url": "https://dev-metabrain-api.aramco.com.sa/v1/chat/completions",
+      "api_key": "",
+      "max_tokens": 16000,
+      "vision": true
+    },
+    "glm53-flash-superpod": {
+      "url": "https://glm53ffp8-tabayanprod.superpod.aramco.com.sa/v1/chat/completions",
+      "model": "zai-org/GLM-5.3-Flash",
+      "api_key": "",
+      "max_tokens": 50000,
+      "vision": true
+    },
+    "glm53-flash": {
+      "url": "https://maas.aramco.com.sa/v1",
+      "api_key": "",
+      "max_tokens": 30000,
+      "vision": true
+    },
+    "deepseek-v41-flash": {
+      "url": "https://maas.aramco.com.sa/v1",
+      "api_key": "",
+      "max_tokens": 30000,
+      "vision": true
+    },
+    "metabrainplus": {
+      "url": "https://metabrainplus-metabrain-prod.superpod.aramco.com.sa/v1/chat/completions",
+      "api_key": "",
+      "max_tokens": 16000,
+      "vision": false
+    }
+  }
+}
